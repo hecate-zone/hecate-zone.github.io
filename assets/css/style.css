@@ -1,0 +1,1060 @@
+/* Hecate design tokens — mirrors src/app/globals.css in the Next.js app. */
+:root {
+  --hecate-bg: #050505;
+  --hecate-text: #F7E8C2;
+  --hecate-text-color: rgba(247, 232, 194, 0.8);
+  --hecate-text-muted: rgba(247, 232, 194, 0.55);
+  --hecate-border-color: rgba(247, 232, 194, 0.8);
+  --hecate-border-soft: rgba(247, 232, 194, 0.18);
+  --hecate-accent: #7c3aed;
+  --hecate-accent-light: #a78bfa;
+  --hecate-card-bg: rgba(20, 10, 35, 0.55);
+  --hecate-surface: rgba(255, 255, 255, 0.04);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--hecate-bg);
+  color: var(--hecate-text-color);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+}
+
+a {
+  color: var(--hecate-text-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--hecate-border-soft);
+}
+a:hover {
+  color: var(--hecate-text);
+  text-decoration-color: var(--hecate-border-color);
+}
+
+/* Star field overlay — same asset as the Next.js app. The source PNG is
+   a transparent canvas with sparse star speckles. Tiling (not scaling)
+   keeps the stars crisp at every viewport size. The body's black bg
+   shows through the transparent regions. */
+.stars-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url('/assets/img/background-sprite-stars.png');
+  background-repeat: repeat;
+  background-position: center center;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+/* ============================================================== */
+/* Header — mirrors AppHeader.tsx / PageHeader.tsx                 */
+/* ============================================================== */
+
+.site-header__row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.site-header__side {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--hecate-text-color);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.site-header__side--right { text-align: left; }
+.site-header__side--left  { text-align: right; }
+
+.site-logo {
+  width: 64px;
+  height: 64px;
+  background-color: var(--hecate-text-color);
+  -webkit-mask: url('/assets/img/logo.svg') center / contain no-repeat;
+          mask: url('/assets/img/logo.svg') center / contain no-repeat;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Decorative gold divider — also used by PageHeader in the app. */
+.hecate-divider {
+  width: 100%;
+  max-width: 520px;
+  height: 40px;
+  margin: 0 auto;
+  background-color: var(--hecate-text-color);
+  -webkit-mask: url('/assets/img/hecate_divider.png') center / contain no-repeat;
+          mask: url('/assets/img/hecate_divider.png') center / contain no-repeat;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1rem 0;
+  font-size: 0.8125rem;
+}
+.breadcrumb__link {
+  color: var(--hecate-text-muted);
+  text-decoration: none;
+}
+.breadcrumb__link:hover {
+  color: var(--hecate-text);
+}
+.breadcrumb__sep {
+  color: var(--hecate-text-muted);
+}
+.breadcrumb__current {
+  color: var(--hecate-text-color);
+  font-weight: 500;
+}
+
+/* Page title */
+.page-header__title {
+  margin: 0.5rem 0 0;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hecate-text);
+}
+
+/* ============================================================== */
+/* Navigation — pill row under the home header                    */
+/* ============================================================== */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.site-nav__item {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 999px;
+  color: var(--hecate-text-color);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  background: var(--hecate-surface);
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+}
+.site-nav__item:hover,
+.site-nav__item[aria-current="page"] {
+  color: var(--hecate-text);
+  border-color: var(--hecate-border-color);
+  background: rgba(247, 232, 194, 0.06);
+}
+
+/* ============================================================== */
+/* Section + card primitives                                       */
+/* ============================================================== */
+.section {
+  margin-top: 2rem;
+}
+.section__title {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hecate-text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.section__lead {
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--hecate-text-color);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  display: block;
+  padding: 0.85rem 0.95rem;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 14px;
+  color: var(--hecate-text-color);
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+.card:hover {
+  border-color: var(--hecate-border-color);
+  transform: translateY(-1px);
+  background: rgba(20, 10, 35, 0.75);
+}
+.card__eyebrow {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hecate-text-muted);
+}
+.card__title {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--hecate-text);
+  line-height: 1.3;
+}
+.card__meta {
+  font-size: 0.75rem;
+  color: var(--hecate-text-muted);
+  line-height: 1.5;
+}
+.card__body {
+  margin-top: 0.45rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--hecate-text-color);
+}
+
+/* List of pairs (combinations) */
+.pair-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.pair-list__item {
+  padding: 0.75rem 0.9rem;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 12px;
+}
+.pair-list__pair {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hecate-text);
+}
+.pair-list__meaning {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--hecate-text-color);
+  line-height: 1.55;
+}
+
+/* Prose for the About page */
+.prose p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+  color: var(--hecate-text-color);
+}
+.prose h2 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hecate-text);
+}
+
+/* ============================================================== */
+/* Card detail page                                                */
+/* ============================================================== */
+.card-detail__meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--hecate-text-muted);
+}
+.card-detail__number {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.card-detail__keywords {
+  font-style: italic;
+}
+.card-detail__image {
+  margin: 0 auto 2rem;
+  max-width: 280px;
+  text-align: center;
+}
+.card-detail__image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--hecate-border-soft);
+}
+.card-detail__content {
+  margin-bottom: 2rem;
+}
+.card-detail__meanings {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.card-meaning {
+  padding: 1rem 1.25rem;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 14px;
+}
+.card-meaning__heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hecate-text);
+}
+.card-meaning__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--hecate-text-color);
+}
+
+/* ============================================================== */
+/* CTA — Telegram join banner                                      */
+/* ============================================================== */
+.cta-telegram {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 3rem auto 0;
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 16px;
+}
+.cta-telegram__lang-badge {
+  position: absolute;
+  top: -0.85rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--hecate-text);
+  background: var(--hecate-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.cta-telegram__lang-flag {
+  font-size: 1.50em;
+  line-height: 1;
+  vertical-align: middle;
+}
+.cta-telegram__media {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  /* border-radius: 10px; */
+  overflow: hidden;
+  /* background: rgba(255, 255, 255, 0.04); */
+  /* border: 1px solid var(--hecate-border-soft); */
+}
+.cta-telegram__media img,
+.cta-telegram__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.cta-telegram__body {
+  text-align: left;
+}
+.cta-telegram__lead {
+  margin: 0 0 0.35rem;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hecate-text-muted);
+}
+.cta-telegram__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--hecate-text);
+  letter-spacing: 0.02em;
+}
+.cta-telegram__text {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--hecate-text-color);
+}
+.cta-telegram__list {
+  list-style: none;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.cta-telegram__list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--hecate-text-color);
+}
+.cta-telegram__list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--hecate-text-muted);
+  font-size: 0.6rem;
+  top: 0.25em;
+}
+.cta-telegram__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.2rem;
+  background: var(--hecate-surface);
+  color: var(--hecate-text-color);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+}
+.cta-telegram__button:hover {
+  color: var(--hecate-text);
+  border-color: var(--hecate-border-color);
+  background: rgba(247, 232, 194, 0.06);
+}
+@media (max-width: 520px) {
+  .cta-telegram {
+    grid-template-columns: 1fr;
+  }
+  .cta-telegram__media {
+    aspect-ratio: 9 / 16;
+    max-height: 360px;
+    margin: 0 auto;
+    max-width: 200px;
+  }
+  .cta-telegram__body {
+    text-align: center;
+  }
+  .cta-telegram__lang-badge {
+    right: 50%;
+    transform: translateX(50%);
+    font-size: 0.75rem;
+  }
+  .cta-telegram__list {
+    text-align: left;
+    display: inline-grid;
+  }
+}
+
+/* ============================================================== */
+/* Footer + language list                                          */
+/* ============================================================== */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 2rem auto 0;
+  padding: 1.5rem 1rem 2rem;
+  border-top: 1px solid var(--hecate-border-soft);
+  color: var(--hecate-text-muted);
+  font-size: 0.8125rem;
+}
+.site-footer__heading {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.75rem;
+  color: var(--hecate-text-color);
+}
+.lang-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+}
+.lang-list__item a {
+  color: var(--hecate-text-muted);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+.lang-list__item a:hover {
+  color: var(--hecate-text);
+  border-bottom-color: var(--hecate-border-soft);
+}
+.lang-list__item--active a {
+  color: var(--hecate-text);
+  border-bottom-color: var(--hecate-border-color);
+}
+.site-footer__meta {
+  margin: 0;
+}
+
+/* ============================================================== */
+/* Cards listing — 78-card thumbnail grid                          */
+/* ============================================================== */
+.card-grid--cards {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem 0.75rem;
+}
+.card-grid__cell {
+  display: block;
+}
+.card-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.5rem 0.75rem;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 12px;
+  color: var(--hecate-text);
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+.card-thumb:hover {
+  border-color: var(--hecate-border-color);
+  transform: translateY(-1px);
+  background: rgba(20, 10, 35, 0.75);
+}
+.card-thumb__image-wrap {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--hecate-border-soft);
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-thumb__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card-thumb__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hecate-text);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================== */
+/* Combination detail — paired card thumbnails + meaning prose     */
+/* ============================================================== */
+.combination-cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0 auto 2rem;
+  max-width: 480px;
+}
+.combination-cards__pair {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.5rem 0.75rem;
+  min-width: 0;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 12px;
+  color: var(--hecate-text);
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+.combination-cards__pair:hover {
+  border-color: var(--hecate-border-color);
+  transform: translateY(-1px);
+  background: rgba(20, 10, 35, 0.75);
+}
+.combination-cards__image-wrap {
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--hecate-border-soft);
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.combination-cards__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.combination-cards__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hecate-text);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.combination-cards__plus {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--hecate-text);
+  line-height: 1;
+  padding: 0 0.1rem;
+  user-select: none;
+}
+.combination-detail__content {
+  margin-bottom: 2rem;
+}
+
+/* ============================================================== */
+/* Combination picker — dual <select> dropdowns on combinations.html */
+/* ============================================================== */
+.combo-picker {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.1rem 1.25rem;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 14px;
+}
+.combo-picker__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.combo-picker__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.combo-picker__label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hecate-text-muted);
+}
+.combo-picker__select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  background: rgba(20, 10, 35, 0.85);
+  color: var(--hecate-text);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  appearance: auto;
+  -webkit-appearance: auto;
+}
+.combo-picker__select:focus {
+  outline: none;
+  border-color: var(--hecate-border-color);
+}
+.combo-picker__select option {
+  background: #0c0617;
+  color: var(--hecate-text);
+}
+.combo-picker__select option:disabled {
+  color: var(--hecate-text-muted);
+}
+.combo-picker__plus {
+  flex: 0 0 auto;
+  align-self: center;
+  padding-top: 1.1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--hecate-text);
+  user-select: none;
+}
+.combo-picker__actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.combo-picker__button {
+  display: inline-block;
+  padding: 0.55rem 1.25rem;
+  background: var(--hecate-accent);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+.combo-picker__button:hover:not(:disabled) {
+  background: var(--hecate-accent-light);
+  transform: translateY(-1px);
+}
+.combo-picker__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ============================================================== */
+/* Spread detail — visual layout canvas + numbered position list   */
+/* ============================================================== */
+
+/* Short, one-paragraph description above the long intro. */
+.spread-detail__short {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--hecate-text-color);
+  opacity: 0.85;
+}
+
+/* The long-form intro markdown body, rendered inside .hecate-prose
+   wrapper from spread_detail.html. Mirrors the .prose treatment used
+   on About + card detail but tuned for slightly denser body copy. */
+.hecate-prose {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--hecate-text-color);
+}
+.hecate-prose p {
+  margin: 0 0 0.9rem;
+}
+.hecate-prose p:last-child {
+  margin-bottom: 0;
+}
+.hecate-prose ul,
+.hecate-prose ol {
+  margin: 0 0 0.9rem 1.25rem;
+  padding: 0;
+}
+.hecate-prose li {
+  margin-bottom: 0.25rem;
+  line-height: 1.6;
+}
+.hecate-prose strong {
+  color: var(--hecate-text);
+}
+
+.spread-detail__intro {
+  margin: 0.4rem 0 1.5rem;
+}
+
+/* Visual layout canvas: a proportional, scaled board with absolutely
+   positioned card-shaped placeholders. The wrap pads on all sides so
+   cards near the board edges (or rotated) have room to overflow into
+   the padding without clipping. */
+.spread-canvas-wrap {
+  position: relative;
+  margin: 1.5rem 0 0;
+  /* `padding` is set inline from page.board_padding_css */
+}
+.spread-canvas-board {
+  position: relative;
+  width: 100%;
+  /* `padding-bottom` is set inline from page.board_padding_bottom_pct */
+  overflow: visible;
+}
+.spread-canvas-board__inner {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.spread-canvas-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  border: 1px solid var(--hecate-border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.spread-canvas-card__index {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--hecate-text-color);
+  user-select: none;
+  line-height: 1;
+}
+
+/* Thin cream divider between the canvas and the numbered list. */
+.spread-detail__divider {
+  height: 1px;
+  margin: 1.75rem 0 1.5rem;
+  background: var(--hecate-border-color);
+  opacity: 0.4;
+}
+
+/* Numbered list of position descriptions. */
+.spread-positions {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.spread-positions__item {
+  display: flex;
+  gap: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--hecate-border-color);
+}
+.spread-positions__index {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--hecate-text-color);
+  opacity: 0.55;
+  min-width: 18px;
+  padding-top: 0.1rem;
+}
+.spread-positions__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.spread-positions__name {
+  margin: 0 0 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--hecate-text);
+}
+.spread-positions__description {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--hecate-text-color);
+  opacity: 0.75;
+}
+
+/* ============================================================== */
+/* Spreads listing — flat grid of tiles                            */
+/* ============================================================== */
+.spreads-grid {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+.spreads-grid__cell {
+  display: block;
+}
+.spreads-grid__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 0.95rem 1rem 1.05rem;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 14px;
+  color: var(--hecate-text);
+  text-decoration: none;
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+.spreads-grid__tile:hover {
+  border-color: var(--hecate-border-color);
+  transform: translateY(-1px);
+  background: rgba(20, 10, 35, 0.75);
+}
+.spreads-grid__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hecate-text);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.spreads-grid__short {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--hecate-text-color);
+  opacity: 0.8;
+}
+.spreads-grid__meta {
+  margin-top: auto;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--hecate-text-muted);
+}
+
+/* ============================================================== */
+/* Decks listing — stacked-fan thumbnails + title + summary        */
+/* ============================================================== */
+.decks-grid {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+.decks-grid__cell {
+  display: block;
+}
+.decks-grid__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 1rem 0.95rem 1.1rem;
+  background: var(--hecate-card-bg);
+  border: 1px solid var(--hecate-border-soft);
+  border-radius: 14px;
+  color: var(--hecate-text);
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+.decks-grid__tile:hover {
+  border-color: var(--hecate-border-color);
+  transform: translateY(-1px);
+  background: rgba(20, 10, 35, 0.75);
+}
+.decks-grid__fan {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 132px;
+  margin-bottom: 0.2rem;
+}
+.decks-grid__fan-card {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 60px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--hecate-border-soft);
+  background: #000;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 250ms ease;
+}
+.decks-grid__fan-card--left {
+  transform: translateX(-115%) rotate(-9deg);
+}
+.decks-grid__fan-card--center {
+  transform: translateX(-50%) translateY(-8px) rotate(0deg);
+  z-index: 2;
+}
+.decks-grid__fan-card--right {
+  transform: translateX(15%) rotate(9deg);
+}
+.decks-grid__tile:hover .decks-grid__fan-card--left {
+  transform: translateX(-130%) rotate(-12deg);
+}
+.decks-grid__tile:hover .decks-grid__fan-card--right {
+  transform: translateX(30%) rotate(12deg);
+}
+.decks-grid__tile:hover .decks-grid__fan-card--center {
+  transform: translateX(-50%) translateY(-12px) rotate(0deg);
+}
+.decks-grid__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--hecate-text);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.decks-grid__short {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--hecate-text-color);
+  opacity: 0.8;
+}
+
+/* ============================================================== */
+/* Deck detail — description + 6-card preview grid                 */
+/* ============================================================== */
+.deck-detail__description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--hecate-text-color);
+  max-width: 38rem;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+.deck-detail__divider {
+  height: 1px;
+  background: var(--hecate-border-soft);
+  opacity: 0.5;
+  margin: 1.25rem 0 1.5rem;
+}
+.deck-detail__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(160px, calc((100% - 1.7rem) / 3)), 1fr));
+  gap: 0.85rem;
+}
+.deck-detail__cell {
+  display: block;
+}
+.deck-detail__image-wrap {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--hecate-border-soft);
+  background: #000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.deck-detail__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
